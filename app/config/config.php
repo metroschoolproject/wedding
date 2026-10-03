@@ -50,10 +50,15 @@ define('GEMINI_API_KEY', env('GEMINI_API_KEY', ''));
 
 
 // Email Configuration
-define('MAIL_HOST', 'smtp.gmail.com');
-define('MAIL_USERNAME', 'hsumyatm7308@gmail.com');
-define('MAIL_ENCRYPTION', 'tls');
-define('MAIL_PORT', 587);
+// Keep mail credentials outside the repository. Gmail requires an app
+// password when SMTP authentication is enabled.
+define('MAIL_HOST', env('MAIL_HOST', 'smtp.gmail.com'));
+define('MAIL_USERNAME', env('MAIL_USERNAME', ''));
+define('MAIL_PASSWORD', env('MAIL_PASSWORD', ''));
+define('MAIL_ENCRYPTION', strtolower((string) env('MAIL_ENCRYPTION', 'ssl')));
+define('MAIL_PORT', (int) env('MAIL_PORT', 465));
+define('MAIL_FROM_EMAIL', env('MAIL_FROM_EMAIL', MAIL_USERNAME));
+define('MAIL_FROM_NAME', env('MAIL_FROM_NAME', APPNAME));
 
 // Platform bank accounts for manual payment — fill in real account numbers before going live
 define('PLATFORM_BANK_ACCOUNTS', [

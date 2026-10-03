@@ -16,12 +16,18 @@ class Mailserver extends Controller{
         $mail = new PHPMailer(true);
         $mail->SMTPDebug = 0;
         $mail->isSMTP();
-        $mail->Host = 'smtp.gmail.com';
+        $mail->Host = MAIL_HOST;
         $mail->SMTPAuth = true;
-        $mail->Username = 'hsumyatm7308@gmail.com';
-        $mail->Password = 'jbbrepwljysvexsn';
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-        $mail->Port = 465;
+        $mail->Username = MAIL_USERNAME;
+        $mail->Password = MAIL_PASSWORD;
+
+        if (in_array(MAIL_ENCRYPTION, ['tls', 'starttls'], true)) {
+            $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+        } elseif (in_array(MAIL_ENCRYPTION, ['ssl', 'smtps'], true)) {
+            $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+        }
+
+        $mail->Port = MAIL_PORT;
         $mail->SMTPOptions = [
             'ssl' => [
                 'verify_peer' => false,
@@ -29,15 +35,19 @@ class Mailserver extends Controller{
                 'allow_self_signed' => true,
             ],
         ];
-        $mail->setFrom('hsumyatm7308@gmail.com', 'Golden Promise');
+        $mail->setFrom(MAIL_FROM_EMAIL, MAIL_FROM_NAME);
 
         return $mail;
     }
 
     // Mail Server
     public function sendEmailOtp($data){
-        $mail = $this->createMailer();
         try {
+            if (MAIL_USERNAME === '' || MAIL_PASSWORD === '' || MAIL_FROM_EMAIL === '') {
+                throw new \RuntimeException('SMTP email credentials are not configured.');
+            }
+
+            $mail = $this->createMailer();
             //Recipients
             $mail->addAddress($data['email']);     //Add a recipient
 
@@ -48,8 +58,9 @@ class Mailserver extends Controller{
 
             $mail->send();
             return true;
-        } catch (Exception $e) {
-            error_log("Message could not be sent. Mailer Error: {$mail->ErrorInfo}");
+        } catch (\Throwable $e) {
+            $mailerError = isset($mail) ? $mail->ErrorInfo : '';
+            error_log("Message could not be sent. Mailer Error: {$mailerError}; {$e->getMessage()}");
             return false;
         }
 

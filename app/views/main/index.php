@@ -7,6 +7,8 @@ $isLoggedIn = !empty($_SESSION['session_uid']);
 $authNavUrl = $isLoggedIn ? URLROOT . '/users/logout' : URLROOT . '/users/auth';
 $authNavLabel = $isLoggedIn ? 'Logout' : 'Log In';
 $homeImageRoot = URLROOT . '/public/images/home';
+$homeCssPath = APPROOT . '/../public/css/app.css';
+$homeCssVersion = is_file($homeCssPath) ? filemtime($homeCssPath) : time();
 $gpLogoPath = APPROOT . '/../public/images/home/gp_logo.png';
 $gpLogoUrl = $homeImageRoot . '/gp_logo.png?v=' . (is_file($gpLogoPath) ? filemtime($gpLogoPath) : time());
 $h = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
@@ -22,7 +24,7 @@ unset($_SESSION['login_success_flash']);
   <link rel="icon" type="image/png" href="<?= URLROOT ?>/public/images/home/gp_logo.png">
   <title><?= $h(APPNAME) ?></title>
   <?php include APPROOT . '/views/partials/ga-tracking.php'; ?>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="<?= URLROOT ?>/public/css/app.css?v=<?= $homeCssVersion ?>">
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -2509,7 +2511,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
         </div>
         <div class="mx-auto flex h-[72vh] min-h-[520px] w-full max-w-[1400px] flex-col overflow-hidden md:flex-row">
           <a href="<?= URLROOT ?>/customerServices/packages#package-standard" class="group relative min-h-[170px] flex-1 overflow-hidden rounded-[18px] border-white/15 transition-[flex] duration-700 ease-[cubic-bezier(0.25,1,0.3,1)] md:h-full md:rounded-[24px] md:hover:flex-[4]">
-            <div class="absolute inset-0 bg-cover bg-center opacity-60 transition duration-700 group-hover:scale-105 group-hover:opacity-100" style="background-image: url('<?= URLROOT ?>/app/views/main/images/packageImg2.png');"></div>
+            <div class="absolute inset-0 bg-cover bg-center opacity-60 transition duration-700 group-hover:scale-105 group-hover:opacity-100" style="background-image: url('<?= $homeImageRoot ?>/packageImg2.webp');"></div>
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
             <div class="absolute left-6 top-1/4 z-10 max-w-sm translate-y-0 text-white opacity-100 transition duration-500 md:left-10 md:translate-y-6 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
               <span class="text-xs font-semibold uppercase tracking-[0.35em] text-white/75">Our Package</span>
@@ -2526,7 +2528,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
           </a>
 
           <a href="<?= URLROOT ?>/customerServices/packages#package-luxury" class="group relative min-h-[170px] flex-1 overflow-hidden rounded-[18px] border-white/15 transition-[flex] duration-700 ease-[cubic-bezier(0.25,1,0.3,1)] md:h-full md:rounded-[24px] md:border-l md:hover:flex-[4]">
-            <div class="absolute inset-0 bg-cover bg-center opacity-60 transition duration-700 group-hover:scale-105 group-hover:opacity-100" style="background-image: url('<?= URLROOT ?>/app/views/main/images/packageImg3.png');"></div>
+            <div class="absolute inset-0 bg-cover bg-center opacity-60 transition duration-700 group-hover:scale-105 group-hover:opacity-100" style="background-image: url('<?= $homeImageRoot ?>/packageImg3.webp');"></div>
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
             <div class="absolute left-6 top-1/4 z-10 max-w-sm translate-y-0 text-white opacity-100 transition duration-500 md:left-10 md:translate-y-6 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
               <span class="text-xs font-semibold uppercase tracking-[0.35em] text-white/75">Our Package</span>
@@ -2543,7 +2545,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
           </a>
 
           <a href="<?= URLROOT ?>/customerServices/packages#package-premium" class="group relative min-h-[170px] flex-1 overflow-hidden rounded-[18px] border-white/15 transition-[flex] duration-700 ease-[cubic-bezier(0.25,1,0.3,1)] md:h-full md:rounded-[24px] md:border-l md:hover:flex-[4]">
-            <div class="absolute inset-0 bg-cover bg-center opacity-60 transition duration-700 group-hover:scale-105 group-hover:opacity-100" style="background-image: url('<?= URLROOT ?>/app/views/main/images/packageImg1.png');"></div>
+            <div class="absolute inset-0 bg-cover bg-center opacity-60 transition duration-700 group-hover:scale-105 group-hover:opacity-100" style="background-image: url('<?= $homeImageRoot ?>/packageImg1.webp');"></div>
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
             <div class="absolute left-6 top-1/4 z-10 max-w-sm translate-y-0 text-white opacity-100 transition duration-500 md:left-10 md:translate-y-6 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
               <span class="text-xs font-semibold uppercase tracking-[0.35em] text-white/75">Our Package</span>
@@ -2715,30 +2717,30 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
           <div class="gp-gallery-grid" aria-hidden="true">
             <div class="gp-gallery-layer">
-              <div class="gp-gallery-photo"><img src="<?= URLROOT ?>/app/views/main/images/gallery1.png" alt="" loading="lazy" decoding="async"></div>
-              <div class="gp-gallery-photo"><img src="<?= URLROOT ?>/app/views/main/images/gallery2.png" alt="" loading="lazy" decoding="async"></div>
-              <div class="gp-gallery-photo"><img src="<?= URLROOT ?>/app/views/main/images/gallery3.png" alt="" loading="lazy" decoding="async"></div>
-              <div class="gp-gallery-photo"><img src="<?= URLROOT ?>/app/views/main/images/gallery4.png" alt="" loading="lazy" decoding="async"></div>
-              <div class="gp-gallery-photo"><img src="<?= URLROOT ?>/app/views/main/images/gallery5.png" alt="" loading="lazy" decoding="async"></div>
-              <div class="gp-gallery-photo"><img src="<?= URLROOT ?>/app/views/main/images/gallery6.jpg" alt="" loading="lazy" decoding="async"></div>
+              <div class="gp-gallery-photo"><img src="<?= $homeImageRoot ?>/gallery1.webp" alt="" loading="lazy" decoding="async"></div>
+              <div class="gp-gallery-photo"><img src="<?= $homeImageRoot ?>/gallery2.webp" alt="" loading="lazy" decoding="async"></div>
+              <div class="gp-gallery-photo"><img src="<?= $homeImageRoot ?>/gallery3.webp" alt="" loading="lazy" decoding="async"></div>
+              <div class="gp-gallery-photo"><img src="<?= $homeImageRoot ?>/gallery4.webp" alt="" loading="lazy" decoding="async"></div>
+              <div class="gp-gallery-photo"><img src="<?= $homeImageRoot ?>/gallery5.webp" alt="" loading="lazy" decoding="async"></div>
+              <div class="gp-gallery-photo"><img src="<?= $homeImageRoot ?>/gallery6.webp" alt="" loading="lazy" decoding="async"></div>
             </div>
 
             <div class="gp-gallery-layer">
-              <div class="gp-gallery-photo"><img src="<?= URLROOT ?>/app/views/main/images/gallery7.jpg" alt="" loading="lazy" decoding="async"></div>
-              <div class="gp-gallery-photo"><img src="<?= URLROOT ?>/app/views/main/images/gallery8.jpeg" alt="" loading="lazy" decoding="async"></div>
-              <div class="gp-gallery-photo"><img src="<?= URLROOT ?>/app/views/main/images/gallery9.jpeg" alt="" loading="lazy" decoding="async"></div>
-              <div class="gp-gallery-photo"><img src="<?= URLROOT ?>/app/views/main/images/gallery10.jpeg" alt="" loading="lazy" decoding="async"></div>
-              <div class="gp-gallery-photo"><img src="<?= URLROOT ?>/app/views/main/images/gallery11.jpeg" alt="" loading="lazy" decoding="async"></div>
-              <div class="gp-gallery-photo"><img src="<?= URLROOT ?>/app/views/main/images/gallery12.jpeg" alt="" loading="lazy" decoding="async"></div>
+              <div class="gp-gallery-photo"><img src="<?= $homeImageRoot ?>/gallery7.webp" alt="" loading="lazy" decoding="async"></div>
+              <div class="gp-gallery-photo"><img src="<?= $homeImageRoot ?>/gallery8.webp" alt="" loading="lazy" decoding="async"></div>
+              <div class="gp-gallery-photo"><img src="<?= $homeImageRoot ?>/gallery9.webp" alt="" loading="lazy" decoding="async"></div>
+              <div class="gp-gallery-photo"><img src="<?= $homeImageRoot ?>/gallery10.webp" alt="" loading="lazy" decoding="async"></div>
+              <div class="gp-gallery-photo"><img src="<?= $homeImageRoot ?>/gallery11.webp" alt="" loading="lazy" decoding="async"></div>
+              <div class="gp-gallery-photo"><img src="<?= $homeImageRoot ?>/gallery12.webp" alt="" loading="lazy" decoding="async"></div>
             </div>
 
             <div class="gp-gallery-layer">
-              <div class="gp-gallery-photo"><img src="<?= URLROOT ?>/app/views/main/images/gallery13.jpeg" alt="" loading="lazy" decoding="async"></div>
-              <div class="gp-gallery-photo"><img src="<?= URLROOT ?>/app/views/main/images/gallery14.jpg" alt="" loading="lazy" decoding="async"></div>
+              <div class="gp-gallery-photo"><img src="<?= $homeImageRoot ?>/gallery13.webp" alt="" loading="lazy" decoding="async"></div>
+              <div class="gp-gallery-photo"><img src="<?= $homeImageRoot ?>/gallery14.webp" alt="" loading="lazy" decoding="async"></div>
             </div>
 
             <div class="gp-gallery-scaler gp-gallery-photo">
-              <img src="<?= URLROOT ?>/app/views/main/images/garlleryMain.png" alt="Golden Promise wedding gallery highlight" loading="lazy" decoding="async">
+              <img src="<?= $homeImageRoot ?>/garlleryMain.webp" alt="Golden Promise wedding gallery highlight" loading="lazy" decoding="async">
             </div>
           </div>
         </div>

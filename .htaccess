@@ -1,7 +1,10 @@
 <ifModule mod_rewrite.c>
     RewriteEngine On
 
-    RewriteBase /GP/
+    # Deny direct access to application source, dependencies, and environment files.
+    RewriteRule ^(?:app|database|vendor|node_modules|requireData|\.git)(?:/|$) - [F,L,NC]
+    RewriteRule (^|/)\.env(?:\..*)?$ - [F,L,NC]
+
 
     RewriteRule ^login/?$ public/index.php?url=users/login [QSA,L]
     RewriteRule ^register/?$ public/index.php?url=users/register [QSA,L]

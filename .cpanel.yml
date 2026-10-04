@@ -1,0 +1,6 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH="$HOME/public_html/GP"
+    - /bin/mkdir -p "$DEPLOYPATH"
+    - /bin/cp -R app public vendor index.php .htaccess .env.example "$DEPLOYPATH/"

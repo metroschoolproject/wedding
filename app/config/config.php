@@ -8,7 +8,8 @@ $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
         || (($_SERVER['HTTP_X_FORWARDED_SSL'] ?? '') === 'on');
 $protocol = $isHttps ? 'https' : 'http';
 $host     = $_SERVER['HTTP_HOST'] ?? 'localhost';
-$basePath = '/GP';
+$basePath = trim((string) env('APP_BASE_PATH', '/GP'), '/');
+$basePath = $basePath === '' ? '' : '/' . $basePath;
 define('URLROOT', $protocol . '://' . $host . $basePath);
 define('IMG_ROOT', URLROOT . '/public');
 // Legacy aliases (kept for backward compat; prefer URLROOT / IMG_ROOT)
@@ -25,14 +26,17 @@ define('BOOKING_DEPOSIT_PERCENT', 20);
 define('PLATFORM_FEE_PERCENT', 5);
 define('MIN_REMAINING_PAYMENT', 1000); // Minimum amount per partial remaining payment (MMK)
 
-define('DB_HOST', 'localhost;port=3307');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_NAME', 'goldenpromise');
+define('DB_HOST', env('DB_HOST', 'localhost;port=3307'));
+define('DB_USER', env('DB_USER', 'root'));
+define('DB_PASS', env('DB_PASS', ''));
+define('DB_NAME', env('DB_NAME', 'goldenpromise'));
 
 // TEMPORARY: Allow duplicate registration emails for local test-data entry.
 // Set back to false when test seeding is finished.
-define('ALLOW_DUPLICATE_REGISTER_EMAILS', true);
+define(
+    'ALLOW_DUPLICATE_REGISTER_EMAILS',
+    filter_var(env('ALLOW_DUPLICATE_REGISTER_EMAILS', 'true'), FILTER_VALIDATE_BOOLEAN)
+);
 
 define('GOOGLE_CLIENT_ID', '453132170855-j9npo21t5tr7n6c874ml66ta1l96km1j.apps.googleusercontent.com');
 define('GOOGLE_CLIENT_SECRET', env('GOOGLE_CLIENT_SECRET', ''));
